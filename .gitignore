@@ -11,4 +11,4 @@ lambda_functions/hot-reader/zipped.zip
 lambda_functions/hot-reader-last-entry/zipped.zip
 lambda_functions/event-checker/zipped.zip
 event_actions/high-temperature-callback/zipped.zip
-__pycache__/
+**/__pycache__/
