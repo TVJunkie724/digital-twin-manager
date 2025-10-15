@@ -1,5 +1,5 @@
 from globals import logger_proxy as logger
-import globals_aws
+import aws.globals_aws as globals_aws
 from botocore.exceptions import ClientError
 import util
 

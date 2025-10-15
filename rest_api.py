@@ -1,4 +1,3 @@
-# rest_api.py
 import json
 from fastapi import FastAPI, HTTPException, Query, Depends
 from pydantic import BaseModel, Field
@@ -7,18 +6,18 @@ import os
 import sys 
 import traceback
 
-sys.path.append(os.path.join(os.path.dirname(__file__), "src"))
-
 import globals
-import globals_aws
+import aws.globals_aws as globals_aws
 import deployers.core_deployer as core_deployer
 import deployers.iot_deployer as iot_deployer
 import info
 import deployers.additional_deployer as hierarchy_deployer
 import deployers.event_action_deployer as event_action_deployer
-import lambda_manager
-from api_lambda_schemas import LambdaUpdateRequest, LambdaLogsRequest
+import aws.lambda_manager as lambda_manager
+from aws.api_lambda_schemas import LambdaUpdateRequest, LambdaLogsRequest
 from util import pretty_json
+
+sys.path.append(os.path.join(os.path.dirname(__file__), "src"))
 
 logger = None
 
@@ -343,7 +342,6 @@ def get_main_config():
         JSON object containing the main configuration parameters of the digital twin.
     """
     try:
-        provider = provider.lower()
         return pretty_json(globals.config)
     except Exception as e:
         globals.print_stack_trace()
@@ -383,7 +381,6 @@ def get_iot_config():
         JSON array of IoT device configurations.
     """
     try:
-        provider = provider.lower()
         return pretty_json(globals.config_iot_devices)
     except Exception as e:
         globals.print_stack_trace()
@@ -412,7 +409,6 @@ def get_providers_config():
         JSON object where each key represents a layer in the digital twin architecture and the value specifies the cloud provider used for that layer.
     """
     try:
-        provider = provider.lower()
         return pretty_json(globals.config_providers)
     except Exception as e:
         globals.print_stack_trace()
@@ -433,7 +429,6 @@ def get_providers_config():
 #         JSON object containing cloud credentials used for API calls.
 #     """
 #     try:
-#         provider = provider.lower()    
 #         return pretty_json(globals.config_credentials)
 #     except Exception as e:
 #         globals.print_stack_trace()
@@ -479,7 +474,6 @@ def get_config_hierarchy():
         JSON array defining the full entity and component hierarchy of the digital twin.
     """
     try:
-        provider = provider.lower()
         with open("config_hierarchy.json", "r", encoding="utf-8") as f:
             data = json.load(f)
         return pretty_json(data)
@@ -513,7 +507,6 @@ def get_config_events():
         JSON array defining event conditions and corresponding automated actions.
     """
     try:
-        provider = provider.lower()
         with open("config_events.json", "r", encoding="utf-8") as f:
             data = json.load(f)
         return pretty_json(data)

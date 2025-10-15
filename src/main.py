@@ -1,5 +1,7 @@
 import json
 import globals
+import aws.globals_aws as globals_aws
+import aws.lambda_manager as lambda_manager
 import deployers.core_deployer as core_deployer
 import deployers.iot_deployer as iot_deployer
 import info

@@ -1,7 +1,7 @@
 import json
 import os
 import globals
-import globals_aws
+import aws.globals_aws as globals_aws
 import util
 
 

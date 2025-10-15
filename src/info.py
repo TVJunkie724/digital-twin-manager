@@ -1,6 +1,6 @@
 import globals
 from globals import logger_proxy as logger
-import info_aws
+import aws.info_aws as info_aws
 from botocore.exceptions import ClientError
 import util
 
