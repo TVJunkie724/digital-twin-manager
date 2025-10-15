@@ -5,12 +5,16 @@ import logging
 import sys
 from colorlog import ColoredFormatter
 import traceback
+from util import contains_provider, validate_credentials
 
 logger = None
 
 config = {}
 config_iot_devices = []
 config_credentials = {}
+config_credentials_aws = None
+config_credentials_azure = None
+config_credentials_google = None
 config_providers = {}
 config_hierarchy = []
 config_events = []
@@ -107,6 +111,9 @@ logger_proxy = LoggerProxy()
 
 def initialize_all():
   global logger
+  global config_credentials_aws
+  global config_credentials_azure
+  global config_credentials_google
     
   initialize_config()
   initialize_config_iot_devices()
@@ -116,6 +123,21 @@ def initialize_all():
   initialize_config_providers()
   
   
+  # check credentials based on providers in use
+  valid_providers = ["aws", "azure", "google"]
+  for provider in valid_providers:
+    if contains_provider(config_providers, provider):
+        valid_credentials = validate_credentials(provider, config_credentials)
+        match provider:
+            case "aws":
+                config_credentials_aws = valid_credentials
+            case "azure":
+                config_credentials_azure = valid_credentials
+            case "google":
+                config_credentials_google = valid_credentials
+            case _:
+                raise ValueError(f"Unsupported provider: {provider}, valid providers are: {', '.join(valid_providers)}")
+
   DEBUG_MODE = config.get("mode", "").upper() == "DEBUG"
   logger = setup_logger(debug_mode=DEBUG_MODE)
 

@@ -421,9 +421,20 @@ def get_providers_config():
 #     Retrieve the cloud credentials configuration.
 
 #     Contains:
-#     - `aws_access_key_id`: AWS access key ID.
-#     - `aws_secret_access_key`: AWS secret access key.
-#     - `aws_region`: Default AWS region.
+#     - `aws`: AWS credentials with fields:
+#         - `aws_access_key_id`: AWS access key ID.
+#         - `aws_secret_access_key`: AWS secret access key.
+#         - `aws_region`: Default AWS region.
+#     - `azure`: Azure credentials with fields:
+#         - `azure_subscription_id`: Azure subscription ID.
+#         - `azure_client_id`: Azure client ID.
+#         - `azure_client_secret`: Azure client secret.
+#         - `azure_tenant_id`: Azure tenant ID.
+#         - `azure_region`: Default Azure region.
+#     - `google`: Google Cloud credentials with fields:
+#         - `gcp_project_id`: Google Cloud project ID.
+#         - `gcp_credentials_file`: Path to the Google Cloud credentials JSON file.
+#         - `gcp_region`: Default Google Cloud region.
 
 #     Returns:
 #         JSON object containing cloud credentials used for API calls.
